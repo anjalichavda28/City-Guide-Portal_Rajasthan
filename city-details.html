@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>City Details | City Guide Portal Rajasthan</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <span>RAJASTHAN</span>
+                <small>City Guide Portal</small>
+            </a>
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="cities.html" class="active">Cities</a>
+                <a href="places.html">Places</a>
+                <a href="hotels.html">Hotels</a>
+                <a href="restaurants.html">Restaurants</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="city-detail-hero" id="cityHero">
+
+        <div class="city-detail-overlay">
+
+            <span>EXPLORE RAJASTHAN</span>
+
+            <h1 id="cityName">City Name</h1>
+
+            <p id="cityNickname">Discover the Royal Beauty</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN INFORMATION -->
+    <section class="intro-section">
+
+        <div class="section-heading">
+
+            <span class="section-label" id="mainSectionLabel">
+                CITY INFORMATION
+            </span>
+
+            <h2 id="cityHeading">About the City</h2>
+
+        </div>
+
+        <div class="city-detail-content">
+
+            <div class="city-detail-image">
+                <img id="cityImage" src="" alt="City Image">
+            </div>
+
+            <div class="city-detail-text">
+
+                <h3 id="cityTitle">Welcome to Rajasthan</h3>
+
+                <p id="cityDescription"></p>
+
+                <div class="city-info-box">
+
+                    <p>
+                        <strong id="populationLabel">Population:</strong>
+                        <span id="cityPopulation">Not Available</span>
+                    </p>
+
+                    <p>
+                        <strong id="famousLabel">Famous For:</strong>
+                        <span id="cityFamous">Not Available</span>
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        <span id="cityLocation">Rajasthan, India</span>
+                    </p>
+
+                </div>
+
+                <a href="#" id="cityMap" target="_blank" rel="noopener" class="btn-primary">
+                    <i class="fas fa-map-marker-alt"></i> View on Google Maps
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADDITIONAL INFORMATION -->
+    <section class="features-section" id="extraDetailsSection" hidden>
+
+        <div class="section-heading">
+
+            <span class="section-label" id="extraSectionLabel">
+                EXPLORE AND DISCOVER
+            </span>
+
+            <h2 id="extraSectionHeading">More Information</h2>
+
+        </div>
+
+        <div class="city-grid" id="extraDetailsGrid"></div>
+
+    </section>
+
+
+    <!-- RELATED PLACES -->
+    <section class="features-section" id="relatedPlacesSection">
+
+        <div class="section-heading">
+
+            <span class="section-label">EXPLORE MORE</span>
+
+            <h2>Popular Places in This City</h2>
+
+        </div>
+
+        <div class="city-grid" id="relatedPlaces"></div>
+
+        <div class="section-heading">
+            <a href="places.html" class="btn-primary">
+                View All Tourist Places
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-about">
+                <h2>RAJASTHAN</h2>
+
+                <p>
+                    Your travel companion to explore the
+                    royal beauty and culture of Rajasthan.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="cities.html">Cities</a>
+                <a href="places.html">Places</a>
+                <a href="hotels.html">Hotels</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Contact</h3>
+
+                <p>Email: info@rajasthanguide.com</p>
+                <p>Location: Rajasthan, India</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 City Guide Portal – Rajasthan. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+
+
+    <!-- CITY AND PLACE DETAILS SCRIPT -->
+    <script>
+
+        // Get ID and type from URL
+        const params = new URLSearchParams(window.location.search);
+
+        const itemId = params.get("id");
+        const type = params.get("type") || "city";
+
+
+        // Select correct data array
+        let dataList = [];
+
+        if (type === "city") {
+            dataList = cities;
+        }
+        else if (type === "place") {
+            dataList = places;
+        }
+        else if (type === "hotel") {
+            dataList = hotels;
+        }
+        else if (type === "restaurant") {
+            dataList = restaurants;
+        }
+
+
+        // Find selected item
+        const selectedItem = dataList.find(item =>
+            String(item.id) === String(itemId)
+        );
+
+
+        // Update text safely
+        function updateText(id, value) {
+
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = value || "Not Available";
+            }
+
+        }
+
+
+        // Convert arrays into readable text
+        function formatDetail(value) {
+
+            if (Array.isArray(value)) {
+                return value.join(", ");
+            }
+
+            return value || "";
+        }
+
+
+        // Prevent HTML from being inserted as active markup
+        function escapeHTML(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        // Show additional information cards
+        function showExtraDetails(item, fields) {
+
+            const section = document.getElementById("extraDetailsSection");
+            const grid = document.getElementById("extraDetailsGrid");
+
+            const cards = fields.filter(field => {
+
+                const value = formatDetail(item[field.key]);
+
+                return value && String(value).trim() !== "";
+
+            });
+
+            if (cards.length === 0) {
+                section.hidden = true;
+                grid.innerHTML = "";
+                return;
+            }
+
+            grid.innerHTML = cards.map(field => {
+
+                const value = formatDetail(item[field.key]);
+
+                return `
+                    <div class="city-info-box">
+                        <h3>${field.icon} ${escapeHTML(field.label)}</h3>
+                        <p>${escapeHTML(value)}</p>
+                    </div>
+                `;
+
+            }).join("");
+
+            section.hidden = false;
+
+        }
+
+
+        // CITY INFORMATION FIELDS
+        const cityFields = [
+
+            {
+                key: "history",
+                label: "History",
+                icon: "🏰"
+            },
+
+            {
+                key: "bestTime",
+                label: "Best Time to Visit",
+                icon: "🌤️"
+            },
+
+            {
+                key: "famousFood",
+                label: "Famous Food",
+                icon: "🍛"
+            },
+
+            {
+                key: "culture",
+                label: "Culture and Festivals",
+                icon: "🎉"
+            },
+
+            {
+                key: "shoppingPlaces",
+                label: "Shopping Places",
+                icon: "🛍️"
+            },
+
+            {
+                key: "howToReach",
+                label: "How to Reach",
+                icon: "🚗"
+            },
+
+            {
+                key: "travelTips",
+                label: "Travel Tips",
+                icon: "💡"
+            }
+
+        ];
+
+
+        // PLACE INFORMATION FIELDS
+        const placeFields = [
+
+            {
+                key: "history",
+                label: "History",
+                icon: "🏛️"
+            },
+
+            {
+                key: "architecture",
+                label: "Architecture",
+                icon: "🏰"
+            },
+
+            {
+                key: "openingHours",
+                label: "Opening Hours",
+                icon: "🕒"
+            },
+
+            {
+                key: "entryFee",
+                label: "Entry Fee",
+                icon: "🎟️"
+            },
+
+            {
+                key: "bestTime",
+                label: "Best Time to Visit",
+                icon: "🌤️"
+            },
+
+            {
+                key: "thingsToSee",
+                label: "Things to See",
+                icon: "📸"
+            },
+
+            {
+                key: "howToReach",
+                label: "How to Reach",
+                icon: "🚗"
+            },
+
+            {
+                key: "travelTips",
+                label: "Travel Tips",
+                icon: "💡"
+            }
+
+        ];
+
+
+        // Display selected item
+        if (selectedItem) {
+
+            const title = selectedItem.name || "Rajasthan";
+            const city = selectedItem.city || "Rajasthan";
+
+            document.title = title + " | Rajasthan Guide";
+
+
+            // Common information
+            updateText("cityName", title);
+
+            updateText(
+                "cityNickname",
+                selectedItem.nickname || selectedItem.category || city
+            );
+
+            updateText("cityTitle", "Welcome to " + title);
+
+            updateText("cityDescription", selectedItem.description);
+
+
+            // CITY DETAILS
+            if (type === "city") {
+
+                updateText("mainSectionLabel", "CITY INFORMATION");
+                updateText("cityHeading", "About " + title);
+
+                updateText("populationLabel", "Population:");
+                updateText("famousLabel", "Famous For:");
+
+                updateText("cityPopulation", selectedItem.population);
+                updateText("cityFamous", selectedItem.famousFor);
+
+                updateText("cityLocation", "Rajasthan, India");
+
+                updateText("extraSectionLabel", "EXPLORE AND DISCOVER");
+                updateText("extraSectionHeading", "Discover More About " + title);
+
+                showExtraDetails(selectedItem, cityFields);
+
+            }
+
+
+            // PLACE DETAILS
+            else if (type === "place") {
+
+                updateText("mainSectionLabel", "TOURIST PLACE INFORMATION");
+                updateText("cityHeading", "About " + title);
+
+                updateText("populationLabel", "Category:");
+                updateText("famousLabel", "Located In:");
+
+                updateText("cityPopulation", selectedItem.category);
+                updateText("cityFamous", city);
+
+                updateText("cityLocation", city + ", Rajasthan, India");
+
+                updateText("extraSectionLabel", "PLACE INFORMATION");
+                updateText("extraSectionHeading", "Explore " + title);
+
+                showExtraDetails(selectedItem, placeFields);
+
+            }
+
+
+            // HOTEL DETAILS
+            else if (type === "hotel") {
+
+                updateText("mainSectionLabel", "HOTEL INFORMATION");
+                updateText("cityHeading", "About " + title);
+
+                updateText("populationLabel", "Price:");
+                updateText("famousLabel", "Rating:");
+
+                updateText("cityPopulation", selectedItem.price);
+                updateText("cityFamous", selectedItem.rating);
+
+                updateText("cityLocation", city + ", Rajasthan, India");
+
+                document.getElementById("extraDetailsSection").hidden = true;
+
+            }
+
+
+            // RESTAURANT DETAILS
+            else if (type === "restaurant") {
+
+                updateText("mainSectionLabel", "RESTAURANT INFORMATION");
+                updateText("cityHeading", "About " + title);
+
+                updateText("populationLabel", "Category:");
+                updateText("famousLabel", "Located In:");
+
+                updateText("cityPopulation", selectedItem.category);
+                updateText("cityFamous", city);
+
+                updateText("cityLocation", city + ", Rajasthan, India");
+
+                document.getElementById("extraDetailsSection").hidden = true;
+
+            }
+
+
+            // Update image
+            const cityImage = document.getElementById("cityImage");
+
+            if (cityImage && selectedItem.image) {
+
+                cityImage.src = selectedItem.image;
+                cityImage.alt = title;
+
+            }
+
+
+            // Update hero background
+            const hero = document.getElementById("cityHero");
+
+            if (hero && selectedItem.image) {
+
+                hero.style.backgroundImage =
+                    "linear-gradient(rgba(8,24,43,0.65), rgba(8,24,43,0.65)), url('" +
+                    selectedItem.image + "')";
+
+            }
+
+
+            // Google Maps link
+            const map = document.getElementById("cityMap");
+
+            if (map && typeof getMapLink === "function") {
+
+                map.href = getMapLink(title, city);
+
+            }
+
+
+            // Related places only for cities
+            const relatedContainer = document.getElementById("relatedPlaces");
+            const relatedSection = document.getElementById("relatedPlacesSection");
+
+            if (type === "city") {
+
+                const relatedPlaces = places.filter(place =>
+
+                    place.city &&
+                    place.city.toLowerCase() === title.toLowerCase()
+
+                );
+
+                if (typeof renderCards === "function") {
+
+                    renderCards(relatedPlaces, "relatedPlaces", "place");
+
+                }
+
+                if (relatedSection) {
+                    relatedSection.hidden = relatedPlaces.length === 0;
+                }
+
+            }
+            else {
+
+                relatedContainer.innerHTML = "";
+
+                if (relatedSection) {
+                    relatedSection.hidden = true;
+                }
+
+            }
+
+        }
+
+
+        // Item not found
+        else {
+
+            updateText("cityName", "Details Not Found");
+
+            updateText(
+                "cityNickname",
+                "Please select a valid item."
+            );
+
+            updateText(
+                "cityDescription",
+                "The requested information is not available."
+            );
+
+            document.getElementById("extraDetailsSection").hidden = true;
+
+            document.getElementById("relatedPlacesSection").hidden = true;
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking | Rajasthan City Guide</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* BOOKING TOTAL CARD */
+
+        #bookingForm .booking-total {
+            background: #f7f3eb;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            color: #142b45;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        #bookingForm .booking-total strong {
+            color: #b58a36;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        #bookingForm .booking-total small {
+            display: block;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* CONFIRM BOOKING BUTTON */
+
+        #submitBooking {
+            display: inline-block;
+            background: #142b45 !important;
+            color: #ffffff !important;
+            border: none;
+            border-radius: 7px;
+            padding: 14px 30px;
+            font-family: "DM Sans", sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 5px;
+        }
+
+        #submitBooking:hover {
+            background: #b58a36 !important;
+            transform: translateY(-2px);
+        }
+
+        #submitBooking:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 550px) {
+
+            #bookingForm .booking-total {
+                padding: 18px;
+                font-size: 15px;
+            }
+
+            #bookingForm .booking-total strong {
+                font-size: 22px;
+            }
+
+            #submitBooking {
+                width: 100%;
+                padding: 14px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <span>RAJASTHAN</span>
+                <small>City Guide Portal</small>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="hotels.html">Hotels</a>
+                <a href="restaurants.html">Restaurants</a>
+                <a href="user-dashboard.html">My Dashboard</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- BOOKING HERO -->
+
+    <section class="page-hero">
+
+        <div class="page-hero-content">
+
+            <span>PLAN YOUR EXPERIENCE</span>
+
+            <h1 id="bookingTitle">Make a Booking</h1>
+
+            <p id="bookingSubtitle">Complete the form below.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING FORM -->
+
+    <main class="booking-page">
+
+        <div id="bookingInfo"></div>
+
+        <form id="bookingForm">
+
+            <div class="booking-grid" id="bookingFields"></div>
+
+            <div class="booking-total" id="bookingTotal">
+                Estimated Total:
+                <strong>—</strong>
+            </div>
+
+            <button
+                class="btn"
+                type="submit"
+                id="submitBooking">
+
+                Confirm Booking
+
+            </button>
+
+        </form>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <p>© 2026 City Guide Portal – Rajasthan.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/data.js"></script>
+    <script src="js/booking.js"></script>
+
+</body>
+</html>
